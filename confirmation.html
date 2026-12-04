@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0d0e">
+  <title>Your Ticket | BookMyShowcase</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Both pages share one price list. Deferred scripts run in this order. -->
+  <script src="js/script.js" defer></script>
+  <script src="js/confirmation.js" defer></script>
+</head>
+<body class="confirmation-page">
+  <a class="skip-link" href="#ticket">Skip to ticket</a>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a class="brand" href="index.html" aria-label="BookMyShowcase home">
+        <svg class="brand-mark" viewBox="0 0 42 38" aria-hidden="true"><g transform="rotate(-17 21 19)"><path d="M6 6h28v5a3 3 0 0 0 0 6v5H6v-5a3 3 0 0 0 0-6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 12h30v6a3 3 0 0 0 0 6v6H7v-6a3 3 0 0 0 0-6z" fill="currentColor" stroke="#121214" stroke-width="1.5"/><path d="M28 14v3m0 2v3m0 2v3M13 18h9m-9 5h6" fill="none" stroke="#121214" stroke-width="1.7"/></g></svg>
+        <b class="brand-word">BookMy<span>Showcase</span></b>
+      </a>
+      <nav class="mast-nav" aria-label="Main navigation">
+        <a href="index.html#events">Explore events</a>
+        <a class="nav-book" href="index.html#booking"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM15 6v2m0 3v2m0 3v2"/></svg>Book tickets</a>
+      </nav>
+      <div class="preferences">
+        <select id="site-language" aria-label="Language"><option value="en" lang="en">English</option><option value="ta" lang="ta">தமிழ்</option></select>
+        <button id="theme-toggle" type="button" aria-pressed="false">Light theme</button>
+      </div>
+    </div>
+  </header>
+  <main id="ticket" class="wrap confirmation-main">
+    <!-- The receipt is shown only after its details have been checked. -->
+    <article class="ticket-card" id="confirmed-ticket" aria-labelledby="confirmation-title" hidden>
+      <header class="ticket-top">
+        <div class="success-seal" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" width="32" height="32">
+            <path d="m6 16 6.5 6.5L26 9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="eyebrow">Your admission ticket</p>
+        <h1 id="confirmation-title">Booking Confirmed <span aria-hidden="true">🎉</span></h1>
+        <p class="ticket-note">Your seats are waiting. Enjoy the show!</p>
+      </header>
+      <div class="ticket-body">
+        <dl class="ticket-facts">
+          <div><dt>Full name</dt><dd id="guest-name"></dd></div>
+          <div><dt>Booking ID</dt><dd id="booking-id"></dd></div>
+          <div><dt>Event</dt><dd id="booked-event"></dd></div>
+          <div><dt>Number of tickets</dt><dd id="booked-tickets"></dd></div>
+          <div><dt>Booking date</dt><dd><time id="booking-date"></time></dd></div>
+        </dl>
+      </div>
+      <div class="ticket-stub">
+        <dl class="stub-price"><dt>Total paid</dt><dd id="paid-total"></dd></dl>
+        <div class="barcode" aria-hidden="true"></div>
+      </div>
+      <div class="confirmation-actions"><a class="primary-btn" href="index.html#booking">Book Another Show</a></div>
+    </article>
+    <section class="ticket-card" id="empty-state" aria-labelledby="empty-heading">
+      <div class="ticket-top">
+        <svg class="empty-icon" width="40" height="40" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M3 8h26v5a3 3 0 0 0 0 6v5H3v-5a3 3 0 0 0 0-6z"/>
+          <path stroke-dasharray="2 2" d="M21 9v14"/>
+        </svg>
+        <h1 id="empty-heading">Your ticket awaits.</h1>
+        <p class="ticket-note" id="empty-message">Book a show and your ticket will appear here.</p>
+        <div class="confirmation-actions"><a class="primary-btn" href="index.html">Book a Show</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner"><b>BookMy<span>Showcase</span></b><span>Your seat. Your spotlight.</span></div>
+  </footer>
+</body>
+</html>

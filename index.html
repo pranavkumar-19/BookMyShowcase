@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0d0e">
+  <meta name="description" content="Find your next night out and book event tickets with BookMyShowcase.">
+  <title>BookMyShowcase — Your seat. Your spotlight.</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#booking">Skip to booking</a>
+  <!-- The small icons live here so they also work when the page is opened offline. -->
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM15 6v2m0 3v2m0 3v2"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="8" cy="8" r="1"/></symbol>
+  </svg>
+
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a class="brand" href="index.html" aria-label="BookMyShowcase home">
+        <svg class="brand-mark" viewBox="0 0 42 38" aria-hidden="true"><g transform="rotate(-17 21 19)"><path d="M6 6h28v5a3 3 0 0 0 0 6v5H6v-5a3 3 0 0 0 0-6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 12h30v6a3 3 0 0 0 0 6v6H7v-6a3 3 0 0 0 0-6z" fill="currentColor" stroke="#121214" stroke-width="1.5"/><path d="M28 14v3m0 2v3m0 2v3M13 18h9m-9 5h6" fill="none" stroke="#121214" stroke-width="1.7"/></g></svg>
+        <b class="brand-word">BookMy<span>Showcase</span></b>
+      </a>
+      <nav class="mast-nav" aria-label="Main navigation">
+        <a id="events-link" href="#events">Explore events</a>
+        <a class="nav-book" id="booking-link" href="#booking"><svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg>Book tickets</a>
+      </nav>
+      <div class="preferences">
+        <select id="site-language" aria-label="Language"><option value="en" lang="en">English</option><option value="ta" lang="ta">தமிழ்</option></select>
+        <button id="theme-toggle" type="button" aria-pressed="false">Light theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap home-main">
+    <section id="events" aria-label="Featured events">
+      <div id="hero" class="hero" data-feature="0">
+        <div class="hero-copy">
+          <p class="spotlight"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>In the spotlight</p>
+          <h1 id="feature-title"><span>The Midnight</span> <span class="title-accent">Sessions</span></h1>
+          <p id="feature-subtitle" class="hero-subtitle">Lose yourself in the sound of a live performance.</p>
+          <div class="feature-meta">
+            <span class="genre"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg><span id="feature-category">Concert</span></span>
+            <span><strong id="feature-price"></strong> / ticket</span>
+          </div>
+        </div>
+        <div class="hero-controls" role="group" aria-label="Browse featured events">
+          <span id="feature-count" class="feature-count">01 / 06</span>
+          <button id="feature-prev" class="round prev" type="button" aria-label="Previous featured event"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+          <button id="feature-next" class="round" type="button" aria-label="Next featured event"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking" aria-labelledby="booking-heading">
+      <p class="eyebrow section-kicker">The box office</p>
+      <h2 id="booking-heading">Book your tickets<span>.</span></h2>
+      <div class="booking-grid">
+        <form id="booking-form" class="form-panel" novalidate>
+          <div class="card-heading"><svg class="icon heading-icon" aria-hidden="true"><use href="#i-ticket"/></svg><h3>Booking details</h3></div>
+          <!-- JavaScript writes each message underneath the field that needs attention. -->
+          <div class="field">
+            <label for="full-name">Full Name</label>
+            <div class="field-control"><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg><input id="full-name" name="name" type="text" placeholder="Enter your full name" autocomplete="name" required minlength="3" aria-describedby="name-error"></div>
+            <p id="name-error" class="field-error" aria-live="polite"></p>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="event-type">Event Type</label>
+              <div class="field-control select-control"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><select id="event-type" name="event" required aria-describedby="event-error"><option value="">Select an event</option></select><svg class="icon select-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></div>
+              <p id="event-error" class="field-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="tickets">Number of Tickets</label>
+              <div class="stepper"><button id="decrease" type="button" aria-label="Remove one ticket">−</button><input id="tickets" name="tickets" type="number" inputmode="numeric" min="1" max="10" step="1" value="1" required aria-describedby="tickets-error"><button id="increase" type="button" aria-label="Add one ticket">+</button></div>
+              <p id="tickets-error" class="field-error" aria-live="polite"></p>
+            </div>
+          </div>
+          <button type="submit" class="primary-btn"><svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg>Confirm booking</button>
+        </form>
+
+        <aside class="summary" aria-labelledby="summary-heading">
+          <div class="summary-main">
+            <div class="card-heading"><svg class="icon heading-icon" aria-hidden="true"><use href="#i-ticket"/></svg><h3 id="summary-heading">Booking Summary</h3></div>
+            <dl class="summary-rows">
+              <div><dt>Event</dt><dd id="summary-event">Select an event</dd></div>
+              <div><dt>Price per ticket</dt><dd id="summary-rate">—</dd></div>
+              <div><dt>Tickets</dt><dd id="summary-tickets">1</dd></div>
+            </dl>
+          </div>
+          <div class="summary-stub">
+            <div><span class="amount-label">Booking total</span><strong id="summary-total" aria-hidden="true">₹0</strong></div>
+            <span class="barcode" aria-hidden="true"></span>
+          </div>
+          <!-- Only announce the final amount, not every number in the animation. -->
+          <output id="total-announcement" class="sr-only" aria-live="polite" aria-atomic="true">Booking total ₹0</output>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><b>BookMy<span>Showcase</span></b><span>Your seat. Your spotlight.</span></div></footer>
+</body>
+</html>
